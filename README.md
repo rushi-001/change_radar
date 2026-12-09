@@ -1,10 +1,25 @@
-# AI Change Radar
+<p align="center">
+  <img src="public/logo.png" alt="AI Change Radar logo" width="160" />
+</p>
+  <h1 align="center">Change Radar</h1>
 
 **Turn a 70-file AI-generated change into a short, trustworthy review.**
 
 AI Change Radar is a local-first desktop app that tells you what an AI coding agent changed, what it likely got wrong, and what to fix. It works with zero AI by default, using deterministic analysis of your code, your Git history and your repo's open PRs.
 
 > **Status: early development.** The v1 spec and UI design are done and the build is starting. Nothing is released yet. Star or watch the repo to follow progress.
+
+## Screenshots
+
+<p align="center">
+  <img src="public/change-review.png" alt="Change review screen showing a summary of changes and findings" width="100%" />
+</p>
+<p align="center"><em>Change review (early UI design): what changed, what went wrong, and what to fix.</em></p>
+
+<p align="center">
+  <img src="public/repo-map.png" alt="Repo map view showing the change graph" width="100%" />
+</p>
+<p align="center"><em>Repo map (early UI design): drill into the change graph and related files.</em></p>
 
 ---
 
@@ -34,25 +49,25 @@ The first screen is a review summary that tells you which 5 files deserve attent
 
 ## What it catches
 
-| AI mistake                            | What it means                                                       |
-| ------------------------------------- | ------------------------------------------------------------------- |
-| Broke callers with a signature change | Changed a function so code that calls it no longer works.            |
-| Hallucinated import or API            | Imported or called something that does not exist.                    |
-| Weakened or deleted tests             | Removed or loosened tests so failures go unnoticed.                  |
-| Re-introduced a reverted change       | Brought back code that was deliberately removed before.              |
-| Conflicts with an open PR             | Edits code that another open pull request is also changing.          |
-| Reimplemented an existing helper      | Wrote a new helper when the repo already has one.                    |
-| Silenced the type checker or linter   | Added ignores or casts to hide type or lint errors.                  |
-| Swallowed errors                      | Caught an error without reporting or handling it.                    |
-| Duplicated work in an open PR         | Does work that an open pull request already does.                    |
-| Touched a fragile hotspot             | Edited a file that often needs fixes or breaks easily.               |
-| Out of scope                          | Changed files unrelated to the task.                                 |
-| Added dependencies                    | Pulled in a new package or library.                                  |
-| Crossed layers                        | Made one part of the code depend on a layer it should not.           |
-| Left stubs                            | Left placeholder code instead of a real implementation.              |
-| Left debug code or secrets            | Left logs, debug code, or credentials in the change.                 |
-| Bloated a file                        | Added a lot of code where a smaller change would do.                 |
-| Broke project conventions             | Ignored the repo's usual structure, naming, or style.                |
+| AI mistake                            | What it means                                               |
+| ------------------------------------- | ----------------------------------------------------------- |
+| Broke callers with a signature change | Changed a function so code that calls it no longer works.   |
+| Hallucinated import or API            | Imported or called something that does not exist.           |
+| Weakened or deleted tests             | Removed or loosened tests so failures go unnoticed.         |
+| Re-introduced a reverted change       | Brought back code that was deliberately removed before.     |
+| Conflicts with an open PR             | Edits code that another open pull request is also changing. |
+| Reimplemented an existing helper      | Wrote a new helper when the repo already has one.           |
+| Silenced the type checker or linter   | Added ignores or casts to hide type or lint errors.         |
+| Swallowed errors                      | Caught an error without reporting or handling it.           |
+| Duplicated work in an open PR         | Does work that an open pull request already does.           |
+| Touched a fragile hotspot             | Edited a file that often needs fixes or breaks easily.      |
+| Out of scope                          | Changed files unrelated to the task.                        |
+| Added dependencies                    | Pulled in a new package or library.                         |
+| Crossed layers                        | Made one part of the code depend on a layer it should not.  |
+| Left stubs                            | Left placeholder code instead of a real implementation.     |
+| Left debug code or secrets            | Left logs, debug code, or credentials in the change.        |
+| Bloated a file                        | Added a lot of code where a smaller change would do.        |
+| Broke project conventions             | Ignored the repo's usual structure, naming, or style.       |
 
 Project checks (`tsc`, ESLint and related tests) also run incrementally on changed files, and their failures show up as high-severity findings.
 
