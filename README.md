@@ -182,6 +182,7 @@ change_radar/
 - [ ] Optional AI summaries from a local model or your own API key
 - [ ] Python and Go support
 - [ ] Bitbucket support
+- [ ] Diffrent with AI and without AI code checks
 
 **Performance targets:** save to updated map in under 300 ms on a 5,000-file repo, cold index under 60 s, and history index under 30 s for 5,000 commits.
 
