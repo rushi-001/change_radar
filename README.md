@@ -84,6 +84,39 @@ Everything runs locally. The only optional network call is fetching PR metadata 
 | File watching     | `notify` + `ignore`           |
 | UI                | React, TypeScript, Canvas2D   |
 
+## Project structure
+
+```text
+change_radar/
+├── src/                      # React + TypeScript UI
+│   ├── assets/               # logos and UI assets (also used as app icons)
+│   ├── App.tsx
+│   └── main.tsx
+├── src-tauri/                # Tauri v2 desktop shell (Rust binary + IPC)
+│   ├── src/lib.rs            # Tauri commands and app setup
+│   ├── src/main.rs           # desktop entrypoint
+│   ├── capabilities/
+│   ├── icons/                # generated bundle icons
+│   ├── tauri.conf.json
+│   └── Cargo.toml
+├── crates/                   # Rust library crates (Cargo workspace members)
+│   ├── core/                 # change-radar-core: shared types and orchestration
+│   ├── git/                  # change-radar-git: Git and history access
+│   ├── index/                # change-radar-index: parsing, imports, graph, SQLite
+│   └── detectors/            # change-radar-detectors: rule-based detectors
+├── public/                   # static frontend assets
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── Cargo.toml                # Cargo workspace root
+└── Cargo.lock
+```
+
+- `src/` and `src-tauri/` form the single desktop app: React frontend and Tauri shell.
+- `crates/*` are plain Rust libraries with no Tauri dependency; the app links `change-radar-core`.
+- `cargo build` from the repo root builds every crate; `npm run tauri dev` runs the desktop app.
+
 ## Privacy
 
 - Code, Git history and analysis results stay on your machine.

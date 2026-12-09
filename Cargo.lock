@@ -448,6 +448,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "change-radar-core"
+version = "0.1.0"
+
+[[package]]
+name = "change-radar-detectors"
+version = "0.1.0"
+
+[[package]]
+name = "change-radar-git"
+version = "0.1.0"
+
+[[package]]
+name = "change-radar-index"
+version = "0.1.0"
+
+[[package]]
 name = "chrono"
 version = "0.4.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -493,10 +509,6 @@ dependencies = [
  "time",
  "version_check",
 ]
-
-[[package]]
-name = "core"
-version = "0.1.0"
 
 [[package]]
 name = "core-foundation"
@@ -686,10 +698,6 @@ dependencies = [
  "rustc_version",
  "syn 2.0.119",
 ]
-
-[[package]]
-name = "detectors"
-version = "0.1.0"
 
 [[package]]
 name = "digest"
@@ -1241,10 +1249,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "git"
-version = "0.1.0"
-
-[[package]]
 name = "glib"
 version = "0.22.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1630,10 +1634,6 @@ dependencies = [
  "icu_normalizer",
  "icu_properties",
 ]
-
-[[package]]
-name = "index"
-version = "0.1.0"
 
 [[package]]
 name = "indexmap"
@@ -3372,6 +3372,7 @@ dependencies = [
 name = "tauri-app"
 version = "0.1.0"
 dependencies = [
+ "change-radar-core",
  "serde",
  "serde_json",
  "tauri",
