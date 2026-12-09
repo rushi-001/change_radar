@@ -9,6 +9,22 @@ AI Change Radar is a local-first desktop app that tells you what an AI coding ag
 
 > **Status: early development.** The v1 spec and UI design are done and the build is starting. Nothing is released yet. Star or watch the repo to follow progress.
 
+## Table of contents
+
+- [Screenshots](#screenshots)
+- [Why](#why)
+- [Features](#features)
+- [What it catches](#what-it-catches)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Privacy](#privacy)
+- [Supported today (v1 target)](#supported-today-v1-target)
+- [Roadmap](#roadmap)
+- [Getting started](#getting-started)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Screenshots
 
 <p align="center">
