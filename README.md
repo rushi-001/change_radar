@@ -190,7 +190,7 @@ change_radar/
 There is no release yet. To build from source once the first milestone lands:
 
 ```bash
-git clone https://github.com/<your-username>/ai-change-radar.git
+git clone https://github.com/rushi-001/change_radar.git
 cd ai-change-radar
 
 # prerequisites: Rust (stable), Node.js 20+, and the Tauri v2 system dependencies
