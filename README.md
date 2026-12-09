@@ -34,25 +34,25 @@ The first screen is a review summary that tells you which 5 files deserve attent
 
 ## What it catches
 
-| AI mistake                            | Severity            |
-| ------------------------------------- | ------------------- |
-| Broke callers with a signature change | High                |
-| Hallucinated import or API            | High                |
-| Weakened or deleted tests             | High                |
-| Re-introduced a reverted change       | High                |
-| Conflicts with an open PR             | High                |
-| Reimplemented an existing helper      | Medium              |
-| Silenced the type checker or linter   | Medium              |
-| Swallowed errors                      | Medium              |
-| Duplicated work in an open PR         | Medium              |
-| Touched a fragile hotspot             | Medium              |
-| Out of scope                          | Medium              |
-| Added dependencies                    | Medium              |
-| Crossed layers                        | Medium              |
-| Left stubs                            | Low                 |
-| Left debug code or secrets            | Low (secrets: High) |
-| Bloated a file                        | Low                 |
-| Broke project conventions             | Low                 |
+| AI mistake                            | What it means                                                       |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| Broke callers with a signature change | Changed a function so code that calls it no longer works.            |
+| Hallucinated import or API            | Imported or called something that does not exist.                    |
+| Weakened or deleted tests             | Removed or loosened tests so failures go unnoticed.                  |
+| Re-introduced a reverted change       | Brought back code that was deliberately removed before.              |
+| Conflicts with an open PR             | Edits code that another open pull request is also changing.          |
+| Reimplemented an existing helper      | Wrote a new helper when the repo already has one.                    |
+| Silenced the type checker or linter   | Added ignores or casts to hide type or lint errors.                  |
+| Swallowed errors                      | Caught an error without reporting or handling it.                    |
+| Duplicated work in an open PR         | Does work that an open pull request already does.                    |
+| Touched a fragile hotspot             | Edited a file that often needs fixes or breaks easily.               |
+| Out of scope                          | Changed files unrelated to the task.                                 |
+| Added dependencies                    | Pulled in a new package or library.                                  |
+| Crossed layers                        | Made one part of the code depend on a layer it should not.           |
+| Left stubs                            | Left placeholder code instead of a real implementation.              |
+| Left debug code or secrets            | Left logs, debug code, or credentials in the change.                 |
+| Bloated a file                        | Added a lot of code where a smaller change would do.                 |
+| Broke project conventions             | Ignored the repo's usual structure, naming, or style.                |
 
 Project checks (`tsc`, ESLint and related tests) also run incrementally on changed files, and their failures show up as high-severity findings.
 
