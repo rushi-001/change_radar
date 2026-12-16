@@ -105,7 +105,7 @@ Everything runs locally. The only optional network call is fetching PR metadata 
 
 | Layer             | Technology                    |
 | ----------------- | ----------------------------- |
-| Desktop shell     | Tauri v2                      |
+| Desktop shell     | GPUI (Rust)                   |
 | Core engine       | Rust                          |
 | Parsing           | Tree-sitter                   |
 | Import resolution | `oxc_resolver`                |
@@ -113,40 +113,24 @@ Everything runs locally. The only optional network call is fetching PR metadata 
 | Live graph        | `petgraph`                    |
 | Persistence       | SQLite (`rusqlite`, WAL mode) |
 | File watching     | `notify` + `ignore`           |
-| UI                | React, TypeScript, Canvas2D   |
+| UI                | GPUI                          |
 
 ## Project structure
 
 ```text
 change_radar/
-├── src/                      # React + TypeScript UI
-│   ├── assets/               # logos and UI assets (also used as app icons)
-│   ├── App.tsx
-│   └── main.tsx
-├── src-tauri/                # Tauri v2 desktop shell (Rust binary + IPC)
-│   ├── src/lib.rs            # Tauri commands and app setup
-│   ├── src/main.rs           # desktop entrypoint
-│   ├── capabilities/
-│   ├── icons/                # generated bundle icons
-│   ├── tauri.conf.json
-│   └── Cargo.toml
-├── crates/                   # Rust library crates (Cargo workspace members)
+├── crates/                   # Rust crates (Cargo workspace members)
 │   ├── core/                 # change-radar-core: shared types and orchestration
 │   ├── git/                  # change-radar-git: Git and history access
 │   ├── index/                # change-radar-index: parsing, imports, graph, SQLite
 │   └── detectors/            # change-radar-detectors: rule-based detectors
-├── public/                   # static frontend assets
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tsconfig.json
+├── public/                   # static assets (logos, screenshots)
 ├── Cargo.toml                # Cargo workspace root
 └── Cargo.lock
 ```
 
-- `src/` and `src-tauri/` form the single desktop app: React frontend and Tauri shell.
-- `crates/*` are plain Rust libraries with no Tauri dependency; the app links `change-radar-core`.
-- `cargo build` from the repo root builds every crate; `npm run tauri dev` runs the desktop app.
+- `crates/*` are Rust libraries plus the GPUI desktop app (to be added).
+- `cargo build` from the repo root builds every crate.
 
 ## Privacy
 
@@ -191,12 +175,11 @@ change_radar/
 There is no release yet. To build from source once the first milestone lands:
 
 ```bash
-git clone https://github.com/rushi-001/change_radar.git
-cd ai-change-radar
+git clone https://github.com/rushi-1309/Changes_Radar.git
+cd Changes_Radar
 
-# prerequisites: Rust (stable), Node.js 20+, and the Tauri v2 system dependencies
-npm install
-npm run tauri dev
+# prerequisites: Rust (stable) and a working GPUI/Wayland/X11 desktop environment
+cargo build
 ```
 
 > These commands are the planned setup and may change as the project scaffolding is finalized.

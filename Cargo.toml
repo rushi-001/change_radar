@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["src-tauri", "crates/*"]
+members = ["crates/*"]
+default-members = ["crates/app", "crates/core", "crates/git", "crates/index", "crates/detectors"]
 
-# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]
 codegen-units = 1
 lto = true
