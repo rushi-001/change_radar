@@ -3,6 +3,9 @@ resolver = "2"
 members = ["crates/*"]
 default-members = ["crates/app", "crates/core", "crates/git", "crates/index", "crates/detectors"]
 
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.release]
 codegen-units = 1
 lto = true

@@ -11,6 +11,7 @@ AI Change Radar is a local-first desktop app that tells you what an AI coding ag
 
 ## Table of contents
 
+- [Documentation](#documentation)
 - [Screenshots](#screenshots)
 - [Why](#why)
 - [Features](#features)
@@ -22,8 +23,13 @@ AI Change Radar is a local-first desktop app that tells you what an AI coding ag
 - [Supported today (v1 target)](#supported-today-v1-target)
 - [Roadmap](#roadmap)
 - [Getting started](#getting-started)
+- [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Documentation
+
+Detailed, topic-based docs live in [`doc/`](doc/README.md): overview, getting started, commands/profiles, architecture, platform support, troubleshooting, roadmap, privacy, and contributing.
 
 ## Screenshots
 
@@ -53,7 +59,7 @@ The first screen is a review summary that tells you which 5 files deserve attent
 
 ## Features
 
-- **Session baseline.** Changes are measured from when you started the AI run, not just from `HEAD`, so agent commits don't hide anything.
+- **HEAD-based changes.** The first version measures changes as a diff against `HEAD` (working tree plus staged changes); it does not track a session start point yet.
 - **Logic vs mechanical classification.** AST-level diffing separates real logic changes from renames, import updates, formatting and moved code.
 - **Change clusters with a reading order.** Files that changed together are grouped, core change first, then its callers.
 - **Mistake detectors.** Deterministic rules, each with a severity, exact lines and evidence.
@@ -92,7 +98,7 @@ Project checks (`tsc`, ESLint and related tests) also run incrementally on chang
 ```
 Git history + working tree + import graph + open PRs
                       |
-        Session baseline and AST diff
+        HEAD diff and AST diff
                       |
    Layer 1: What changed   (classify, cluster, reading order)
    Layer 2: What went wrong (detectors, scope check)
@@ -151,7 +157,7 @@ change_radar/
 **v1**
 
 - [ ] Cold index, import resolution and incremental graph updates
-- [ ] Session baseline and logic vs mechanical classification
+- [ ] Logic vs mechanical classification
 - [ ] Local history index (co-change pairs, hotspots, commit vocabulary)
 - [ ] Change map with a stable layout
 - [ ] First six detectors: broken callers, hallucinated imports, weakened tests, silenced checks, swallowed errors, added dependencies
@@ -161,6 +167,7 @@ change_radar/
 
 **Later**
 
+- [ ] Session baseline (measure from when the AI run started, not just `HEAD`)
 - [ ] Remaining detectors (reverted changes, conventions, layer rules)
 - [ ] Custom rules and multi-hop blast radius
 - [ ] Optional AI summaries from a local model or your own API key
@@ -172,17 +179,111 @@ change_radar/
 
 ## Getting started
 
-There is no release yet. To build from source once the first milestone lands:
+There is no release yet. The project is an early scaffold: the GPUI desktop shell opens, but the analysis features (Git/index/detectors/graph) are not implemented yet.
 
-```bash
-git clone https://github.com/rushi-1309/Changes_Radar.git
-cd Changes_Radar
+### Prerequisites
 
-# prerequisites: Rust (stable) and a working GPUI/Wayland/X11 desktop environment
-cargo build
+- [Rust](https://rustup.rs/) (stable toolchain)
+- Git
+- A working desktop session for GPUI (Wayland or X11 on Linux; macOS/Windows are supported by GPUI)
+
+### Step-by-step: build and run
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/rushi-001/change_radar.git
+   cd changes_radar
+   ```
+
+2. **Build the workspace**
+
+   From the repo root:
+
+   ```bash
+   cargo build
+   ```
+
+   This builds the default workspace members (the GPUI app and the library crates).
+
+3. **Run the desktop app**
+
+   ```bash
+   cargo run -p change-radar-app
+   ```
+
+   You should see a desktop window with the message: `Hello from Change Radar (GPUI)`. This confirms the GPUI shell is running.
+
+4. **Run tests (optional, for development)**
+
+   ```bash
+   cargo test --workspace
+   ```
+
+5. **Run a focused check while developing (optional)**
+
+   ```bash
+   cargo check -p change-radar-app
+   cargo test -p change-radar-core
+   ```
+
+### Dev vs production builds
+
+Cargo has no npm-style `scripts` section in `Cargo.toml`. Commands are built in, and the profile is selected by a flag:
+
+| Command | Profile | Artifact |
+| --- | --- | --- |
+| `cargo build` / `cargo build-dev` | `[profile.dev]` (`debug = "line-tables-only"`) | `target/debug/change-radar-app` |
+| `cargo run -p change-radar-app` / `cargo run-dev` | `[profile.dev]` | runs the debug binary |
+| `cargo build --release` / `cargo build-prod` | `[profile.release]` (full LTO, stripped) | `target/release/change-radar-app` |
+| `cargo run --release -p change-radar-app` / `cargo run-prod` | `[profile.release]` | runs the release binary |
+
+The short names are Cargo aliases in `.cargo/config.toml`; other aliases are `cargo check-app` and `cargo test-all`. No flag means dev, `--release` means production. `cargo test` inherits dev settings because there is no `[profile.test]`.
+
+### What works right now
+
+- `crates/app` (`change-radar-app`): GPUI desktop shell that opens a hello window.
+- `crates/core`, `crates/git`, `crates/index`, `crates/detectors`: Rust library crates (scaffolds/placeholders for the planned engine).
+
+### Notes
+
+- Build artifacts are written to `target/` at the repo root.
+- The previous Tauri/React web code/config has been removed; logo assets were moved to `public/assets/`. The GPUI desktop app in `crates/app` is the active UI.
+- Platform support is decoupled in `crates/app/Cargo.toml`: Wayland/X11 features are enabled only for Linux/FreeBSD; Windows and macOS use GPUI's native platform crates with no extra features. The app code (`gpui_platform::application()`) is the same on every OS.
+- Commands may change as the project evolves, but the commands above match the current workspace setup.
+
+## Troubleshooting
+
+### The app logs "window opened" but no window appears (Linux)
+
+`gpui_platform` does not enable Linux display backends by default. Without them GPUI runs headless: `open_window` still succeeds, so the log line is misleading. `crates/app/Cargo.toml` enables them only for Linux/FreeBSD:
+
+```toml
+[dependencies]
+gpui_platform = "0.3"
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
 ```
 
-> These commands are the planned setup and may change as the project scaffolding is finalized.
+Windows and macOS use the plain `gpui_platform = "0.3"` dependency and GPUI's native backends — no extra features are needed there. Changing features updates `Cargo.lock`; commit it. `GPUI_HEADLESS` also forces headless mode, so make sure it is unset when you want a real window. On Hyprland, verify with:
+
+```bash
+hyprctl clients | grep -i "Change Radar"
+```
+
+You should see a mapped, visible `Change Radar` window.
+
+### The final `cargo build` step is extremely slow
+
+The root `Cargo.toml` sets:
+
+```toml
+[profile.dev]
+debug = "line-tables-only"
+```
+
+Full debug info makes the final link of the large GPUI binary take many minutes and produces a much bigger executable. Line tables keep backtraces useful while keeping dev builds practical.
 
 ## Contributing
 

@@ -1,0 +1,7 @@
+[alias]
+run-dev = "run -p change-radar-app"
+build-dev = "build -p change-radar-app"
+check-app = "check -p change-radar-app"
+test-all = "test --workspace"
+build-prod = "build --release -p change-radar-app"
+run-prod = "run --release -p change-radar-app"
