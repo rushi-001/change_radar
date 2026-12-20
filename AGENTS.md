@@ -13,6 +13,20 @@
 - Plain equivalents: `cargo build` (dev, all default members), `cargo build --release` (production, all default members), `cargo run -p change-radar-app`, `cargo test --workspace`, `cargo check -p change-radar-app`, `cargo test -p change-radar-core`.
 - No lint/format config or CI workflows exist — don't assume those commands exist.
 
+## Code conventions
+- **Follow SOLID practices:** keep each module, type, and function responsible for one thing (Single Responsibility); extend behavior without editing stable code (Open/Closed); make implementations honor trait contracts (Liskov Substitution); keep traits small and focused (Interface Segregation); depend on abstractions and inject dependencies instead of constructing concrete I/O inline (Dependency Inversion).
+- **Use consistent, descriptive, concise names** for files, modules, crates, types, functions, variables, and constants: match surrounding naming conventions, state intent clearly, and avoid vague or abbreviated names. See `doc/contributing.md` for full examples.
+- **Do not add comments of any kind** (`//`, `/* */`, `///`, `//!`). Make code self-explanatory through clear names and small, focused functions instead.
+- Example file names: `git_history.rs`, `file_walker.rs`, `review_config.rs`, `getting_started.md`, `platform_support.md`.
+- Example variable names: `changed_files`, `line_count`, `review_summary`, `review_config`.
+- Example in `changed_files.rs`:
+  ```rust
+  fn changed_file_count(changed_files: &[ChangedFile]) -> usize {
+      let file_count = changed_files.len();
+      file_count
+  }
+  ```
+
 ## Documentation workflow
 - Don't update `README.md` or `doc/` on your own. When a code/config change makes documentation stale, tell the user what needs updating and wait for their go-ahead. Only edit docs when the user explicitly asks.
 

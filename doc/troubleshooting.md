@@ -1,6 +1,6 @@
 # Troubleshooting
 
-See also [Platform support](platform-support.md) and [Commands and profiles](commands.md).
+See also [Platform support](platform_support.md) and [Commands and profiles](commands.md).
 
 ## The app logs "window opened" but no window appears (Linux)
 

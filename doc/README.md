@@ -9,13 +9,13 @@ Change Radar documentation, organized by topic.
 ## Start here
 
 - [Overview](overview.md) — status, why the project exists, features, what it catches, and how it works.
-- [Getting started](getting-started.md) — prerequisites, clone/build/run, and what works right now.
+- [Getting started](getting_started.md) — prerequisites, clone/build/run, and what works right now.
 - [Commands and profiles](commands.md) — Cargo built-ins, `.cargo/config.toml` aliases, dev vs release.
 - [Architecture](architecture.md) — workspace layout, crates, GPUI shell pattern, tech stack, naming.
 
 ## Deeper topics
 
-- [Platform support](platform-support.md) — Linux/FreeBSD vs Windows/macOS, headless mode, verification.
+- [Platform support](platform_support.md) — Linux/FreeBSD vs Windows/macOS, headless mode, verification.
 - [Troubleshooting](troubleshooting.md) — invisible window, slow final link, headless mode.
 - [Roadmap](roadmap.md) — v1 and later goals, performance targets.
 - [Privacy](privacy.md) — local-first guarantees and optional PR metadata.

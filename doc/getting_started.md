@@ -44,5 +44,5 @@ See [Architecture](architecture.md) for crate boundaries and [Roadmap](roadmap.m
 
 - Build artifacts are written to `target/` at the repo root.
 - The previous Tauri/React web code/config has been removed; logo assets were moved to `public/assets/`. The GPUI desktop app in `crates/app` is the active UI.
-- Platform support is decoupled in `crates/app/Cargo.toml`: Wayland/X11 features are enabled only for Linux/FreeBSD; Windows and macOS use GPUI's native platform crates with no extra features. See [Platform support](platform-support.md).
+- Platform support is decoupled in `crates/app/Cargo.toml`: Wayland/X11 features are enabled only for Linux/FreeBSD; Windows and macOS use GPUI's native platform crates with no extra features. See [Platform support](platform_support.md).
 - Commands may change as the project evolves, but the commands above match the current workspace setup.

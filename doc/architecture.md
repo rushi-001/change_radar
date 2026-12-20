@@ -44,7 +44,7 @@ change_radar/
 - Call `gpui_component::init(cx)` before opening windows.
 - Make the window root with `cx.new(|cx| Root::new(view, window, cx))`, where `view = cx.new(...)` implements `Render`.
 
-Platform-specific dependency wiring is in [Platform support](platform-support.md).
+Platform-specific dependency wiring is in [Platform support](platform_support.md).
 
 ## Tech stack
 
