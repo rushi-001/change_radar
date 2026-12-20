@@ -297,7 +297,7 @@ Contributions are welcome, especially:
 How to contribute:
 
 1. Open an issue to discuss larger changes before starting.
-2. Fork the repo and create a branch from `main`.
+2. Fork the repo and create a branch from `master`.
 3. Add or update tests for what you change.
 4. Open a pull request with a short description of the problem and the fix.
 

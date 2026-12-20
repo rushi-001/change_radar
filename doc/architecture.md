@@ -4,7 +4,7 @@
 
 - Early scaffold. `README.md` is the v1 spec/roadmap; the only working feature is the GPUI desktop shell — trust code/config over this document for current implementation state.
 - Cargo workspace: root `Cargo.toml`, `resolver = "2"`, all crates on Rust `edition = "2024"`. Members are `crates/*`, and `default-members` lists all five, so plain `cargo` commands cover them all.
-- Legacy Tauri/React code/config has been removed; logo assets moved to `public/assets/` (untracked in the current working tree) and screenshots/logo are in `public/`. The GPUI app in `crates/app` is the active UI.
+- Legacy Tauri/React code/config has been removed; logo assets live in `public/assets/` and screenshots/logo in `public/` (all tracked). The GPUI app in `crates/app` is the active UI.
 
 ## Workspace layout
 

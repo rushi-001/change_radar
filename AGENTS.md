@@ -3,14 +3,15 @@
 ## What exists today
 - Early scaffold. README is the v1 spec/roadmap; the only working feature is the GPUI desktop shell — trust code/config over README for current state.
 - Cargo workspace (root `Cargo.toml`, `resolver = "2"`, all crates on Rust `edition = "2024"`). Members are `crates/*`, and `default-members` lists all five, so plain `cargo` commands cover them all.
-- Crates: `change-radar-app` (`crates/app`, GPUI desktop binary, only real implementation) plus library crates `change-radar-core`, `change-radar-git`, `change-radar-index`, `change-radar-detectors` (stubs with `add` + dummy test; only `core` has an extra `APP_NAME` constant).
-- Legacy Tauri/React code/config has been removed; logo assets moved to `public/assets/` (untracked in the current working tree) and screenshots/logo are in `public/`. The GPUI app in `crates/app` is the active UI.
+- Crates: `change-radar-app` (`crates/app`, GPUI desktop binary, only real implementation) plus library crates `change-radar-core`, `change-radar-git`, `change-radar-index`, `change-radar-detectors` (stubs with `add` + dummy test; only `core` has an extra `APP_NAME` constant). There is no engine code yet.
+- Legacy Tauri/React code/config has been removed; logo assets live in `public/assets/` and screenshots/logo in `public/` (all tracked). The GPUI app in `crates/app` is the active UI.
 - Detailed, topic-based docs are in `doc/` (index at `doc/README.md`); root `README.md` is the public landing page and this file is the agent-facing brief.
 
 ## Commands
 - Cargo has built-in commands; there is no `package.json` "scripts" section. Named shortcuts live in `.cargo/config.toml` as Cargo aliases: `cargo build-dev` / `cargo run-dev` (dev profile), `cargo build-prod` / `cargo run-prod` (release profile), `cargo check-app`, `cargo test-all`.
 - Profile selection is by flag, not by a separate manifest section: no flag means `[profile.dev]` (`target/debug/`), `--release` means `[profile.release]` (`target/release/`). `cargo test` inherits dev settings because there is no `[profile.test]`.
 - Plain equivalents: `cargo build` (dev, all default members), `cargo build --release` (production, all default members), `cargo run -p change-radar-app`, `cargo test --workspace`, `cargo check -p change-radar-app`, `cargo test -p change-radar-core`.
+- `cargo test --workspace` / `cargo test-all` currently passes only the stubs' trivial `add` tests; a green run says nothing about the GPUI app. Use `cargo check-app` or `cargo run-dev` to verify app changes.
 - No lint/format config or CI workflows exist — don't assume those commands exist.
 
 ## Code conventions
@@ -31,8 +32,10 @@
 - Don't update `README.md` or `doc/` on your own. When a code/config change makes documentation stale, tell the user what needs updating and wait for their go-ahead. Only edit docs when the user explicitly asks.
 
 ## Wiring / gotchas
+- Default branch is `master` on `origin`; branch from `master` unless the user says otherwise.
 - GPUI shell is `crates/app/src/main.rs`: dependencies are `gpui = "0.3"`, `gpui-component = "1.0"`, and `gpui_platform = "0.3"`. Linux/FreeBSD enable `features = ["wayland", "x11"]` only through a `[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]` entry in `crates/app/Cargo.toml`; Windows/macOS use the plain dependency and GPUI's native backends with no extra features. Use `gpui_platform::application().run(|cx: &mut App| ...)` (gpui 0.3 has no `Application::new()`), call `gpui_component::init(cx)` before opening windows, and make the window root `cx.new(|cx| Root::new(view, window, cx))` where `view = cx.new(...)` implements `Render`.
 - Linux windowing is **not** enabled by `gpui_platform` defaults. Removing `wayland`/`x11` features makes GPUI headless: `open_window` still resolves and logs `window opened` but no visible window appears. `GPUI_HEADLESS` also forces headless. On Hyprland verify with `hyprctl clients | grep -i "Change Radar"`.
+- There is no logging framework: lifecycle messages (`starting GPUI`, `GPUI launched`, `window opened`) go to stderr via `eprintln!`, so run the app from a terminal to see them.
 - Changing `gpui_platform` features pulls in Wayland/X11 crates and updates `Cargo.lock`; commit the lockfile with the change. To check feature gating for another OS without cross-compiling: `cargo tree -p change-radar-app -e features --target x86_64-pc-windows-msvc` (or `aarch64-apple-darwin`) — only the Linux target should show `gpui_platform feature "wayland"` / `"x11"`. `Cargo.lock` deliberately contains all platforms' crates.
 - Root `[profile.dev] debug = "line-tables-only"` is intentional: full debug info makes the final GPUI link take many minutes and yields a ~600 MB binary. Don't remove it. Release profile is full LTO (`codegen-units = 1`, `lto = true`, `panic = "abort"`, `strip = true`), so release builds are slow — use dev builds for iteration.
 - `crates/*` library crates are plain Rust with no GPUI dependency. Keep UI/app-specific code in `crates/app`; shared engine types belong in library crates.
