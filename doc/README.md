@@ -10,7 +10,7 @@ Change Radar documentation, organized by topic.
 
 - [Overview](overview.md) — status, why the project exists, features, what it catches, and how it works.
 - [Getting started](getting_started.md) — prerequisites, clone/build/run, and what works right now.
-- [Commands and profiles](commands.md) — Cargo built-ins, `.cargo/config.toml` aliases, dev vs release.
+- [Commands and profiles](commands.md) — Cargo built-ins, `.cargo/config.toml` aliases, dev vs release, lint/format check.
 - [Architecture](architecture.md) — workspace layout, crates, GPUI shell pattern, tech stack, naming.
 
 ## Deeper topics

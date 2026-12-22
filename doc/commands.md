@@ -39,6 +39,20 @@ Profile selection comes from a flag, not from the alias name:
 - `cargo test --workspace` — all tests (currently only scaffold `add` tests).
 - `cargo check -p change-radar-app`, `cargo test -p change-radar-core` — focused checks.
 
+## Lint and format
+
+`rustfmt.toml` at the workspace root pins `edition = "2024"` and `style_edition = "2024"`, matching every crate. Clippy runs with default lints: there is no `clippy.toml`, and the check script turns every warning into an error.
+
+Run the whole workspace check with:
+
+```bash
+./scripts/check.sh
+```
+
+It runs `cargo fmt --all -- --check` and then `cargo clippy --workspace --all-targets -- -D warnings`, stopping at the first failure. It resolves the repository root itself, so it works from any directory. Run it before committing or opening a pull request. To apply formatting fixes instead of checking, run `cargo fmt --all`.
+
+The check is a script rather than a Cargo alias because Cargo aliases can only invoke Cargo subcommands, and the `!` shell-alias form that older Cargo versions supported is no longer part of Cargo (verified against 1.100). A personal shell alias or a `cargo-<name>` executable on `PATH` can restore `cargo`-style invocation, but neither ships with the repo.
+
 ## Profile details
 
 Root `Cargo.toml` sets:
@@ -58,4 +72,4 @@ Full debug info makes the final GPUI link take many minutes and yields a ~600 MB
 
 ## Not present
 
-There is no lint/format config, CI workflow, or separate task runner. Don't assume those commands exist.
+There is no CI workflow and no task runner beyond `scripts/check.sh`. Don't assume other task commands exist.

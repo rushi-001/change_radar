@@ -12,7 +12,8 @@
 - Profile selection is by flag, not by a separate manifest section: no flag means `[profile.dev]` (`target/debug/`), `--release` means `[profile.release]` (`target/release/`). `cargo test` inherits dev settings because there is no `[profile.test]`.
 - Plain equivalents: `cargo build` (dev, all default members), `cargo build --release` (production, all default members), `cargo run -p change-radar-app`, `cargo test --workspace`, `cargo check -p change-radar-app`, `cargo test -p change-radar-core`.
 - `cargo test --workspace` / `cargo test-all` currently passes only the stubs' trivial `add` tests; a green run says nothing about the GPUI app. Use `cargo check-app` or `cargo run-dev` to verify app changes.
-- No lint/format config or CI workflows exist — don't assume those commands exist.
+- Lint/format check: `./scripts/check.sh` runs `cargo fmt --all -- --check`, then `cargo clippy --workspace --all-targets -- -D warnings`; run it before committing. Config is root `rustfmt.toml` (edition/style edition 2024); clippy uses default lints with no `clippy.toml`.
+- The check is a script, not a cargo alias: cargo aliases cannot chain commands, and the `!` shell-alias form no longer exists (verified against cargo 1.100). No CI workflows exist — don't assume they do.
 
 ## Code conventions
 - **Follow SOLID practices:** keep each module, type, and function responsible for one thing (Single Responsibility); extend behavior without editing stable code (Open/Closed); make implementations honor trait contracts (Liskov Substitution); keep traits small and focused (Interface Segregation); depend on abstractions and inject dependencies instead of constructing concrete I/O inline (Dependency Inversion).

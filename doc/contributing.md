@@ -12,11 +12,12 @@ Contributions are welcome, especially:
 1. Open an issue to discuss larger changes before starting.
 2. Fork the repo and create a branch from `master`.
 3. Add or update tests for what you change.
-4. Open a pull request with a short description of the problem and the fix.
+4. Run `./scripts/check.sh` and make sure formatting and lints pass.
+5. Open a pull request with a short description of the problem and the fix.
 
 Please be respectful and constructive in all discussions.
 
-There is no lint/format config, CI workflow, or separate task runner today — see [Commands and profiles](commands.md) for the commands that do exist.
+There is no CI workflow yet; `./scripts/check.sh` is the local gate — see [Commands and profiles](commands.md) for details.
 
 ## Code conventions
 
