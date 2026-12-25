@@ -49,7 +49,7 @@ Run the whole workspace check with:
 ./scripts/check.sh
 ```
 
-It runs `cargo fmt --all -- --check` and then `cargo clippy --workspace --all-targets -- -D warnings`, stopping at the first failure. It resolves the repository root itself, so it works from any directory. Run it before committing or opening a pull request. To apply formatting fixes instead of checking, run `cargo fmt --all`.
+It runs `cargo fmt --all -- --check`, then `cargo clippy --workspace --all-targets -- -D warnings`, and then `cargo test --workspace`, stopping at the first failure. It resolves the repository root itself, so it works from any directory. Run it before committing or opening a pull request. To apply formatting fixes instead of checking, run `cargo fmt --all`.
 
 The check is a script rather than a Cargo alias because Cargo aliases can only invoke Cargo subcommands, and the `!` shell-alias form that older Cargo versions supported is no longer part of Cargo (verified against 1.100). A personal shell alias or a `cargo-<name>` executable on `PATH` can restore `cargo`-style invocation, but neither ships with the repo.
 
@@ -70,6 +70,18 @@ strip = true
 
 Full debug info makes the final GPUI link take many minutes and yields a ~600 MB binary, so line tables are intentional. Release builds use full LTO and stripping, so they are slow — use dev builds for iteration.
 
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` or `master`. A matrix job builds, lints, and tests the workspace on Ubuntu, macOS, and Windows:
+
+```bash
+cargo build --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+The Linux job installs the Wayland/X11 development packages (`libwayland-dev`, `libx11-dev`, `libxkbcommon-dev`) before building, and Cargo builds are cached between runs.
+
 ## Not present
 
-There is no CI workflow and no task runner beyond `scripts/check.sh`. Don't assume other task commands exist.
+There is no task runner beyond `scripts/check.sh`. Don't assume other task commands exist.

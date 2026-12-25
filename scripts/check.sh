@@ -25,3 +25,6 @@ cargo fmt --all -- --check
 
 step 'cargo clippy --workspace --all-targets -- -D warnings'
 cargo clippy --workspace --all-targets -- -D warnings
+
+step 'cargo test --workspace'
+cargo test --workspace
