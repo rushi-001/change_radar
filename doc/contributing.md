@@ -49,6 +49,42 @@ fn list_changed_files(repo_path: &Path) -> Vec<String> {
 }
 ```
 
+### Organize code by domain
+
+Keep the dependency direction strict: engine crates publish `EngineEvent` values, `change-radar-core` owns the event/state/channel contract, and `change-radar-app` reads state and subscribes to events. Core must not depend on GPUI. Views must not interpret raw engine events; update state through the owning state module.
+
+One concept per file. Split files by responsibility and domain when they become hard to scan, not before. As the core grows, split events and state by domain:
+
+```text
+crates/core/src/
+├── event/
+│   ├── mod.rs
+│   ├── index.rs
+│   ├── graph.rs
+│   └── findings.rs
+├── state/
+│   ├── mod.rs
+│   ├── index_state.rs
+│   ├── graph_state.rs
+│   └── findings_state.rs
+└── channel.rs
+```
+
+Avoid one large `AppState`. Let each domain state own its update rules, and have `AppState` route each event to the right piece. Keep `crates/app/src/main.rs` as bootstrap only; move the event bridge and larger views into their own modules as they grow:
+
+```text
+crates/app/src/
+├── main.rs
+├── event_bridge.rs
+├── radar_view.rs
+└── views/
+    ├── progress.rs
+    ├── change_map.rs
+    └── findings_panel.rs
+```
+
+Add abstractions only when a real second implementation or repeated pattern appears. Keep the public core API small and add tests beside the unit logic; use `tests/` only for crate-level contracts.
+
 ### Use consistent, descriptive, concise names
 
 - **Consistent:** match the naming conventions used by surrounding files, modules, crates, types, functions, variables, and constants.
@@ -71,6 +107,11 @@ fn changed_file_count(changed_files: &[ChangedFile]) -> usize {
 ### Do not add comments
 
 Do not add comments of any kind: line comments (`//`), block comments (`/* */`), documentation comments (`///`), or inner documentation comments (`//!`). Express intent through consistent, descriptive, concise names and small, focused functions instead.
+
+## Tests
+
+- **Same file:** test internal details and individual functions with `#[cfg(test)] mod tests`.
+- **Separate `tests/` file:** test that the crate works through its public API, the same way the app uses it.
 
 ## License
 
