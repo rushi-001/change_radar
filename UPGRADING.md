@@ -63,7 +63,7 @@ A range such as `gpui = "0.3"` accepts any `0.3.x` release, and `gpui-component 
    cargo run-dev
    ```
 
-   Confirm the logs include `starting GPUI`, `GPUI launched`, `window opened`, and `window requested`, and that a visible `Change Radar` window appears. Make sure `GPUI_HEADLESS` is unset. On Hyprland, verify with:
+   Confirm the dev logs (with IST timestamps and colored level labels) include `starting GPUI`, `GPUI launched`, `window opened`, and `window requested`, and that a visible `Change Radar` window appears. Make sure `GPUI_HEADLESS` is unset. On Hyprland, verify with:
 
    ```bash
    hyprctl clients | grep -i "Change Radar"

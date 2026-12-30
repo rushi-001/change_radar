@@ -7,6 +7,7 @@ edition = "2024"
 gpui = "=0.3.0"
 gpui-component = "=1.0.0"
 gpui_platform = "=0.3.0"
+time = "=0.3.55"
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
 gpui_platform = { version = "=0.3.0", features = ["wayland", "x11"] }

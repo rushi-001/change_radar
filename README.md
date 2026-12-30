@@ -256,7 +256,7 @@ The short names are Cargo aliases in `.cargo/config.toml`; other aliases are `ca
 
 ### The app logs "window opened" but no window appears (Linux)
 
-`gpui_platform` does not enable Linux display backends by default. Without them GPUI runs headless: `open_window` still succeeds, so the log line is misleading. `crates/app/Cargo.toml` enables them only for Linux/FreeBSD:
+`gpui_platform` does not enable Linux display backends by default. Without them GPUI runs headless: `open_window` still succeeds, so the dev-only log line is misleading. `crates/app/Cargo.toml` enables them only for Linux/FreeBSD:
 
 ```toml
 [dependencies]
