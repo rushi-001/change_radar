@@ -4,6 +4,8 @@ use gpui::{
 };
 use gpui_component::Root;
 
+mod logger;
+
 struct HelloView;
 
 impl Render for HelloView {
@@ -19,9 +21,10 @@ impl Render for HelloView {
 }
 
 fn main() {
-    eprintln!("change-radar-app: starting GPUI");
-    gpui_platform::application().run(|cx: &mut App| {
-        eprintln!("change-radar-app: GPUI launched");
+    let logger = logger::default_logger();
+    logger.info(format_args!("starting GPUI"));
+    gpui_platform::application().run(move |cx: &mut App| {
+        logger.info(format_args!("GPUI launched"));
         gpui_component::init(cx);
 
         let bounds = Bounds::centered(None, size(px(900.), px(600.)), cx);
@@ -40,13 +43,14 @@ fn main() {
             },
         );
 
+        let window_logger = logger;
         cx.spawn(async move |_cx| match window.await {
-            Ok(_) => eprintln!("change-radar-app: window opened"),
-            Err(e) => eprintln!("change-radar-app: open_window failed: {e:?}"),
+            Ok(_) => window_logger.info(format_args!("window opened")),
+            Err(e) => window_logger.error(format_args!("open_window failed: {e:?}")),
         })
         .detach();
 
         cx.activate(true);
-        eprintln!("change-radar-app: window requested");
+        logger.info(format_args!("window requested"));
     });
 }

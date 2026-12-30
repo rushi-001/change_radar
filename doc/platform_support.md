@@ -23,7 +23,7 @@ No separate source files are needed today. If platform-specific behavior is adde
 
 ## Linux headless gotcha
 
-`gpui_platform` does not enable Linux display backends by default. Without the `wayland`/`x11` features, GPUI runs headless: `open_window` still resolves and prints `window opened`, but no visible window appears. `GPUI_HEADLESS` also forces headless mode, so unset it when you want a real window.
+`gpui_platform` does not enable Linux display backends by default. Without the `wayland`/`x11` features, GPUI runs headless: `open_window` still resolves and dev builds print `window opened`, but no visible window appears. `GPUI_HEADLESS` also forces headless mode, so unset it when you want a real window.
 
 On Hyprland, verify with:
 

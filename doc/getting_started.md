@@ -20,7 +20,7 @@ cargo build
 cargo run-dev
 ```
 
-`cargo build` builds all default workspace members; `cargo run-dev` runs the app with the dev profile. You should see a desktop window with the message `Hello from Change Radar (GPUI)`. This confirms the GPUI shell is running.
+`cargo build` builds all default workspace members; `cargo run-dev` runs the app with the dev profile. You should see a desktop window with the message `Hello from Change Radar (GPUI)`. This confirms the GPUI shell is running. Dev builds also print lifecycle logs with IST timestamps and colored level labels to stderr; release builds print no logs.
 
 ## Tests and focused checks
 

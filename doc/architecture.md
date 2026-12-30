@@ -39,10 +39,11 @@ change_radar/
 
 `crates/app/src/main.rs`:
 
-- Dependencies: `gpui = "0.3"`, `gpui-component = "1.0"`, `gpui_platform = "0.3"`.
+- Dependencies: `gpui = "0.3"`, `gpui-component = "1.0"`, `gpui_platform = "0.3"`, `time = "0.3"`.
 - Use `gpui_platform::application().run(|cx: &mut App| ...)`; gpui 0.3 has no `Application::new()`.
 - Call `gpui_component::init(cx)` before opening windows.
 - Make the window root with `cx.new(|cx| Root::new(view, window, cx))`, where `view = cx.new(...)` implements `Render`.
+- Logging lives in `crates/app/src/logger.rs`. `logger::default_logger()` injects `IstClock` (IST timestamps via `time`) and a writer (`StderrLogWriter` in dev, `NoopLogWriter` in release). Call `error`, `warn`, `info`, `debug`, or `trace` with `format_args!`; dev logs use ANSI-colored level labels, and release builds print nothing.
 
 Platform-specific dependency wiring is in [Platform support](platform_support.md).
 
