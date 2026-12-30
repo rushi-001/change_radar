@@ -792,6 +792,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 name = "change-radar-app"
 version = "0.1.0"
 dependencies = [
+ "change-radar-core",
  "gpui",
  "gpui-component",
  "gpui_platform",
@@ -801,6 +802,9 @@ dependencies = [
 [[package]]
 name = "change-radar-core"
 version = "0.1.0"
+dependencies = [
+ "flume",
+]
 
 [[package]]
 name = "change-radar-detectors"
@@ -1410,6 +1414,9 @@ name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+dependencies = [
+ "getrandom 0.4.4",
+]
 
 [[package]]
 name = "fax"
@@ -1481,6 +1488,7 @@ version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e139bc46ca777eb5efaf62df0ab8cc5fd400866427e56c68b22e414e53bd3be"
 dependencies = [
+ "fastrand",
  "futures-core",
  "futures-sink",
  "spin 0.9.9",
